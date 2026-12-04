@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Template, Three Schools – a design consult sample</title>
+<style>
+:root{--blue:#003594;--gold:#FFB81C;--ink:#14171f;--mute:#4f5663;--bg:#f3f5f9;--panel:#fff;--line:#d5dae3;--ok:#1d6b3a;--okbg:#e3f2e8;--warn:#8a5300;--warnbg:#fdf1d8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--blue);color:#fff;padding:28px max(5vw,16px) 22px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:68ch;color:#dfe6f5}
+header .bar{height:4px;width:72px;background:var(--gold);margin:0 0 14px}
+main{max-width:1000px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.tabs button:focus-visible,.opt:focus-visible,.chk input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--blue)}
+.ask{border-left:5px solid var(--gold);padding:10px 14px;background:#fffaf0;border-radius:0 8px 8px 0;margin:6px 0 4px}
+.who{font-size:14px;color:var(--mute);margin:0 0 4px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:#eef2fb}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg);color:#123d22}
+.fb.meh{background:var(--warnbg);color:#4d2f00}
+ol.mod{margin:8px 0 0;padding-left:22px}
+ol.mod li{margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#e8edf8;color:var(--blue);margin-left:6px}
+.chk{display:grid;gap:8px;margin-top:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue)}
+.meter{height:12px;background:#e6e9ef;border-radius:999px;overflow:hidden;margin-top:12px}
+.meter span{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.score{font-weight:700;margin-top:6px}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+footer{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--blue);font-weight:600}
+.ai{font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <h1>One template, three schools</h1>
+  <p>A two-minute sample of a central design consult: the same online module template adapted for three very different faculty requests, with a quick quality and accessibility check at the end. Made by Keith Pace for the Pitt EDGE Online Instructional Designer role. Fictional courses and faculty.</p>
+</header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Choose a consult">
+    <button role="tab" aria-selected="true" data-k="cs">Computing</button>
+    <button role="tab" aria-selected="false" data-k="law">Law</button>
+    <button role="tab" aria-selected="false" data-k="nurse">Nursing</button>
+  </div>
+  <section class="card" aria-live="polite">
+    <p class="who" id="who"></p>
+    <h2 id="title"></h2>
+    <div class="ask" id="ask"></div>
+    <p style="margin:14px 0 0;font-weight:600">Which design move would you recommend first?</p>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </section>
+  <div class="grid2">
+    <section class="card">
+      <h2>Module build plan <span class="tag">Canvas + Rise</span></h2>
+      <ol class="mod" id="mod"></ol>
+      <p class="ai" id="ai"></p>
+    </section>
+    <section class="card">
+      <h2>Quality and accessibility check</h2>
+      <p style="margin:0;color:var(--mute);font-size:15px">Tick what this plan already covers.</p>
+      <div class="chk" id="chk"></div>
+      <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+      <p class="score" id="score" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Keith Pace · <a href="Keith-Pace-Resume.pdf">Résumé (PDF)</a> · keithpace@me.com</p>
+</footer>
+<script>
+const D={
+cs:{who:"School of Computing and Information · graduate, fully online",title:"Data Structures, Module 4: Hash Tables",
+ask:"“My students watch a 70-minute lecture recording and then fail the quiz. I want them coding, not watching. Can AI help without doing their homework for them?”",
+opts:[["Chunk the lecture into 6–8 minute videos with a worked-example notebook after each one.","good","Strong first move. Short segments plus immediate practice match how novices build a mental model, and every clip gets captions and a transcript at the same time."],
+["Add an AI tutor that answers any question about the assignment.","meh","Possible later, but not first. An open tutor can hand over the solution. If we add AI, I would scope it to hints on the practice notebook, never the graded lab."],
+["Keep the lecture and add a longer quiz.","meh","More testing will not fix the practice gap. Students need guided reps before the quiz measures anything."]],
+mod:["Overview page: outcomes, time estimate, and what ‘done’ looks like","Five short videos (captioned) with a transcript and slide PDF","Worked-example notebook after each video, auto-checked","AI hint helper limited to the practice notebook, logged and opt-in","Graded lab with a rubric that names each skill","Low-stakes quiz that mirrors the lab, two attempts"],
+ai:"AI note: the hint helper is configured to explain concepts and point to the relevant video, and to decline requests for complete solutions. Faculty review the prompt and a sample log before launch."},
+law:{who:"School of Law · hybrid, first-year elective",title:"Legal Writing, Module 2: The Objective Memo",
+ask:"“I teach this face to face on Tuesdays. I need the online half to do real work, not just hold the readings. And my students use AI whether I like it or not.”",
+opts:[["Flip it: online students annotate a sample memo and draft one section; Tuesday is workshop time.","good","Strong first move. The online half produces a draft the in-person session can actually use, so both halves earn their time."],
+["Ban AI in the syllabus and move on.","meh","A ban is a policy, not a design. I would pair a clear AI policy with assignments where the process is visible, like annotated drafts and short reflections."],
+["Post the readings and a discussion board.","meh","That is the pattern the instructor wants to leave behind. Discussion works better once students have a draft to discuss."]],
+mod:["Overview: the memo’s purpose and the Tuesday workshop plan","Annotated model memo (accessible PDF with tagged headings)","Short video: IRAC structure in four minutes, captioned","Draft the Discussion section; submit with a 3-line process note","AI-use statement students complete with each draft","Tuesday workshop guide and peer-review rubric"],
+ai:"AI note: students state whether and how they used AI on each draft. The rubric rewards analysis and citation accuracy, which AI often gets wrong, so the incentive points toward their own reasoning."},
+nurse:{who:"School of Nursing · online RN-to-BSN",title:"Community Health, Module 3: Assessing a Neighborhood",
+ask:"“My nurses work twelve-hour shifts. Everything has to run on a phone, and the windshield survey assignment needs to feel like the real thing.”",
+opts:[["Build the survey as a mobile-first branching scenario in Rise, with a photo walk of a fictional neighborhood.","good","Strong first move. It works on a phone in short sessions, and each choice gives feedback a working nurse can use the next day."],
+["Require a live Zoom session for the survey.","meh","Live sessions are hard to schedule around shift work. I would keep the core activity asynchronous and offer an optional drop-in."],
+["Upload the paper survey form as a PDF.","meh","A scanned form is hard to use on a phone and is often not accessible. A tagged, fillable version or a Rise form works better."]],
+mod:["Overview with a 15-minute session map for shift workers","Rise branching scenario: neighborhood photo walk with alt text","Fillable, tagged survey form that saves progress","Short audio briefing (with transcript) from a fictional public-health nurse","Discussion: one community asset and one risk you noticed","Rubric aligned to the program’s community health outcome"],
+ai:"AI note: images in the photo walk are illustrated or licensed, never generated to look like real residents, and every image has written alt text reviewed by a person."}};
+const checks=["Every module outcome is measurable and matches an assessment","Videos and audio have accurate captions or transcripts","Headings, links, and color use meet WCAG 2.2 AA","Instructions say how long the module takes and what to submit","Learners can reach the instructor and support from the module","AI use is explained for students and reviewed by a person"];
+const $=id=>document.getElementById(id);
+function render(k){const d=D[k];$("who").textContent=d.who;$("title").textContent=d.title;$("ask").textContent=d.ask;
+const o=$("opts");o.innerHTML="";const fb=$("fb");fb.className="fb";fb.textContent="";
+d.opts.forEach(([t,c,f])=>{const b=document.createElement("button");b.className="opt";b.setAttribute("aria-pressed","false");b.textContent=t;
+b.onclick=()=>{[...o.children].forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");fb.className="fb show "+c;fb.textContent=f;};o.appendChild(b);});
+$("mod").innerHTML=d.mod.map(m=>"<li>"+m+"</li>").join("");$("ai").textContent=d.ai;
+const ch=$("chk");ch.innerHTML="";checks.forEach((c,i)=>{const id="c"+i;ch.insertAdjacentHTML("beforeend",'<label for="'+id+'"><input type="checkbox" id="'+id+'"><span>'+c+'</span></label>');});
+ch.querySelectorAll("input").forEach(x=>x.onchange=upd);upd();}
+function upd(){const all=[...$("chk").querySelectorAll("input")];const n=all.filter(x=>x.checked).length;$("bar").style.width=(n/all.length*100)+"%";
+$("score").textContent=n===all.length?"All six checks met. Ready for a faculty walkthrough.":n+" of "+all.length+" checks met.";}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected","false"));b.setAttribute("aria-selected","true");render(b.dataset.k);});
+render("cs");
+</script>
+</body>
+</html>
