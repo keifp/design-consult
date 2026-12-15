@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Consult: Pharmacy – an instructional design sample by Keith Pace</title>
+<meta name="description" content="School five for the shared template: adapting it for a pharmacy calculations unit, with design-move choices and a Canvas + Rise build plan.">
+<style>
+:root{--navy:#14325c;--teal:#0f7c80;--ink:#16191f;--mute:#555d6b;--bg:#f4f5f7;--panel:#fff;--line:#d9dde3;--bad:#9b2226;--badbg:#fbe9e9;--ok:#1d6b3a;--okbg:#e4f3ea;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--teal)}
+header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 22px}
+header .bar{height:4px;width:72px;background:#5fc7c9;margin:0 0 14px}
+header .kick{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#a9c4e4;margin:0 0 4px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:72ch;color:#dbe5f2}
+header p a{color:#bfe9ea}
+main{max-width:1040px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.progress{font-weight:600;color:var(--mute);margin:4px 0 12px}
+.progress b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.page{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.page .crumb{font-size:13px;color:var(--mute)}
+.spot{all:unset;display:block;position:relative;border:2px dashed transparent;border-radius:8px;padding:6px 8px;margin:4px -8px;cursor:pointer}
+.spot:hover,.spot:focus-visible{border-color:#e0a800;background:#fffbe9}
+.spot.found{border-color:var(--bad);background:var(--badbg)}
+.spot.clean{border-color:var(--ok);background:var(--okbg)}
+.spot .num{display:none;position:absolute;top:-10px;right:-8px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px}
+.spot.found .num{display:block}
+.spot.clean .num{display:block;background:var(--ok)}
+.item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px}
+.item .ic{flex:0 0 28px;height:28px;border-radius:6px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy)}
+.item small{display:block;color:var(--mute)}
+.side h3{margin:0 0 6px;font-size:16px}
+.note{border-left:4px solid var(--teal);background:#eef7f7;padding:10px 12px;border-radius:6px;margin:0 0 10px}
+.note.good{border-left-color:var(--ok);background:var(--okbg)}
+.note .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:2px}
+.empty{color:var(--mute);font-style:italic}
+.after h2{font-size:22px;margin:4px 0 8px;color:var(--navy)}
+.after h3{font-size:17px;margin:14px 0 6px;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid #8a93a1;border-radius:6px;background:#fff}
+.meter{height:12px;background:#e6e9ee;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.meter span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.check input{margin-top:5px;width:18px;height:18px}
+.check small{display:block;color:var(--mute)}
+.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.result{margin-top:10px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 16px 30px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <p class="kick">Design consult, school five</p>
+  <h1>One template, school five: Pharmacy</h1>
+  <p>After <a href="../">Computing, Law and Nursing</a> and <a href="../public-health/">Public Health</a>, the same template meets a pharmacy calculations unit. Find what doesn’t fit as-is, choose the design moves, then see the build plan. About three minutes.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="tabs" role="group" aria-label="View"><button id="t0" data-view="v0" aria-pressed="true">1. What doesn&#x27;t fit</button><button id="t1" data-view="v1" aria-pressed="false">2. Design moves</button><button id="t2" data-view="v2" aria-pressed="false">3. Build plan</button></div>
+    <p class="progress" id="progressLine" aria-live="polite">Problems found: <b id="count">0</b> of 6</p>
+    <section id="v0" class="grid">
+      <div class="page" aria-label="The shared template applied to Pharmacy, unchanged"><div class="crumb">School of Pharmacy › Pharmaceutical Calculations › Unit 3 (template applied as-is)</div><button class="spot" data-i="0"><span class="num">1</span><span class="item"><span class="ic">✓</span><span>Week overview with objectives and time estimate</span></span></button><button class="spot" data-i="1"><span class="num">2</span><span class="item"><span class="ic">✎</span><span>One graded quiz at the end of the unit<small>One attempt</small></span></span></button><button class="spot" data-i="2"><span class="num">3</span><span class="item"><span class="ic">📝</span><span>Reflection essay on the week’s reading</span></span></button><button class="spot" data-i="3"><span class="num">4</span><span class="item"><span class="ic">📊</span><span>Calculation practice: 5 fixed questions</span></span></button><button class="spot" data-i="4"><span class="num">5</span><span class="item"><span class="ic">✓</span><span>Accessible media: captioned videos and tagged PDFs</span></span></button><button class="spot" data-i="5"><span class="num">6</span><span class="item"><span class="ic">👥</span><span>Discussion: share a patient case from your rotation</span></span></button><button class="spot" data-i="6"><span class="num">7</span><span class="item"><span class="ic">📖</span><span>Drug reference: PDF of a 2021 handbook</span></span></button><button class="spot" data-i="7"><span class="num">8</span><span class="item"><span class="ic">⏱</span><span>No guidance on showing work</span></span></button></div>
+      <aside class="side" aria-live="polite">
+        <h3>What still needs work?</h3>
+        <p class="empty" id="hint">Tap anything that looks off. Some items are already fixed; the page will tell you which.</p>
+        <div id="notes"></div>
+      </aside>
+    </section>
+    <section id="v1" hidden><p>For each template piece, choose what to do for Pharmacy.</p><div class="tablewrap"><table><tr><th scope="col">Template piece</th><th scope="col">Your call</th><th scope="col">Recommended</th></tr><tr><td>End-of-unit quiz</td><td><label class="sr" for="v1c0">Decision for row 1</label><select id="v1c0" data-ans="Adapt"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Keep the quiz, change it to mastery with question banks.">—</td></tr><tr><td>Reflection essay</td><td><label class="sr" for="v1c1">Decision for row 2</label><select id="v1c1" data-ans="Replace"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Error-analysis reflection fits the skill better.">—</td></tr><tr><td>Practice set</td><td><label class="sr" for="v1c2">Decision for row 3</label><select id="v1c2" data-ans="Adapt"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Same slot, randomized values and worked feedback.">—</td></tr><tr><td>Case discussion</td><td><label class="sr" for="v1c3">Decision for row 4</label><select id="v1c3" data-ans="Adapt"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Keep the discussion, use fictional cases.">—</td></tr><tr><td>Captioned videos</td><td><label class="sr" for="v1c4">Decision for row 5</label><select id="v1c4" data-ans="Keep"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Works as-is.">—</td></tr><tr><td>Drug reference PDF</td><td><label class="sr" for="v1c5">Decision for row 6</label><select id="v1c5" data-ans="Replace"><option value="">Choose…</option><option>Keep</option><option>Adapt</option><option>Replace</option></select></td><td class="why" data-why="Link the current library database.">—</td></tr></table></div>
+<p><button class="btn checkChoices">Check my calls</button></p><p class="result" aria-live="polite"></p></section><section id="v2" hidden><p>How it gets built.</p><div class="tablewrap"><table><tr><th scope="col">Piece</th><th scope="col">Where</th><th scope="col">Effort</th></tr><tr><td>Mastery quiz with question banks</td><td>Canvas New Quizzes</td><td><span class="pill warn">4 hrs</span></td></tr><tr><td>Randomized practice with worked solutions</td><td>Rise 360 + Canvas formula questions</td><td><span class="pill bad">1 day</span></td></tr><tr><td>Error-analysis reflection</td><td>Canvas assignment + 3-criterion rubric</td><td><span class="pill ok">1 hr</span></td></tr><tr><td>Fictional case discussion</td><td>Canvas discussion + case bank</td><td><span class="pill warn">3 hrs</span></td></tr><tr><td>QA and accessibility check</td><td>Six-item checklist from the shared template</td><td><span class="pill ok">1 hr</span></td></tr></table></div><p style="font-size:14px;color:var(--mute)">AI note: question variants can be drafted with AI, but every value and answer key is checked by the faculty member before release.</p></section>
+  </div>
+  <div class="card">
+    <h2>About this sample</h2>
+    <p>Built by Keith Pace for the Online Instructional Designer (26005280) application, as the next step after <a href="../public-health/">the Public Health consult</a>. Everything in it is invented for illustration. The method is the one I use across schools: keep what the template gets right, and change only what the discipline needs.</p><p><a href="../Keith-Pace-Resume.pdf">Résumé (PDF)</a> · <a href="https://keithpace.com">Portfolio</a></p>
+  </div>
+</main>
+<footer>Sample work by Keith Pace · keithpace@me.com</footer>
+<script>
+const ISSUES=[{"t": "Overview and objectives", "ok": true, "why": "The template\u2019s overview fits any school."}, {"t": "One-shot quiz for a skills unit", "tag": "Assessment", "why": "Dosage calculations need repeated practice; one attempt rewards luck.", "fix": "Mastery quiz with question banks and unlimited practice, graded on the final attempt."}, {"t": "Reflection essay", "tag": "Fit", "why": "Reflection fits Law and Public Health; here it displaces calculation practice.", "fix": "Short error-analysis reflection: find and explain one mistake."}, {"t": "Five fixed practice questions", "tag": "Practice", "why": "Students memorize answers instead of the method.", "fix": "Randomized values with worked-solution feedback."}, {"t": "Accessible media", "ok": true, "why": "Captions and tagged PDFs carry over unchanged."}, {"t": "Patient case from rotation", "tag": "Privacy", "why": "Real cases risk patient information in a discussion board.", "fix": "Provide fictional cases; ask students to change details if they draw on experience."}, {"t": "Outdated drug reference", "tag": "Currency", "why": "A 2021 PDF can be wrong about doses.", "fix": "Link the library\u2019s current drug database instead."}, {"t": "No show-your-work guidance", "tag": "Clarity", "why": "Grading partial credit is impossible without it.", "fix": "A worked example and a one-line format for showing steps."}];
+const TOTAL=6;
+const DONE_MSG="Open <b>Design moves</b> to choose.";
+
+const found=new Set();
+const notes=document.getElementById('notes'),count=document.getElementById('count'),hint=document.getElementById('hint');
+document.querySelectorAll('.spot').forEach(b=>{
+  const i=+b.dataset.i;
+  b.setAttribute('aria-label','Check item '+(i+1));
+  b.addEventListener('click',()=>{if(found.has(i))return;found.add(i);
+    const it=ISSUES[i];hint.hidden=true;
+    const d=document.createElement('div');
+    if(it.ok){b.classList.add('clean');d.className='note good';d.innerHTML='<span class="tag">Already fixed</span><br><b>'+it.t+'</b><br>'+it.why;}
+    else{b.classList.add('found');d.className='note';d.innerHTML='<span class="tag">'+it.tag+'</span><br><b>'+it.t+'</b><br>'+it.why+'<br><i>Fix:</i> '+it.fix;}
+    notes.prepend(d);
+    const n=[...found].filter(k=>!ISSUES[k].ok).length;count.textContent=n;
+    if(n===TOTAL&&!document.getElementById('done')){const e=document.createElement('p');e.id='done';e.innerHTML='<b>All '+TOTAL+' found.</b> '+DONE_MSG;notes.prepend(e);}
+  });
+});
+const tabIds=[...document.querySelectorAll('.tabs button')].map(b=>b.id);
+tabIds.forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+  tabIds.forEach(b=>{const el=document.getElementById(b);el.setAttribute('aria-pressed',b===id);document.getElementById(el.dataset.view).hidden=b!==id;});
+  document.getElementById('progressLine').hidden=id!==tabIds[0];
+}));
+
+
+document.querySelectorAll('.checkChoices').forEach(btn=>btn.addEventListener('click',()=>{
+  const sec=btn.closest('section');let right=0,n=0;
+  sec.querySelectorAll('select[data-ans]').forEach(s=>{n++;const td=s.closest('tr').querySelector('.why');const ok=s.value===s.dataset.ans;if(ok)right++;
+    td.innerHTML='<span class="pill '+(ok?'ok':'warn')+'">'+s.dataset.ans+'</span> '+td.dataset.why;});
+  sec.querySelector('.result').innerHTML='<b>'+right+' of '+n+'</b> match my calls. Where we differ is usually worth a short conversation.';
+}));
+document.querySelectorAll('.pchk').forEach(c=>c.addEventListener('change',()=>{
+  const all=document.querySelectorAll('.pchk'),n=[...all].filter(x=>x.checked).length;
+  const d=document.getElementById('pdone'),b=document.getElementById('pbar');if(d)d.textContent=n;if(b)b.style.width=(100*n/all.length)+'%';
+}));
+
+</script>
+</body>
+</html>
